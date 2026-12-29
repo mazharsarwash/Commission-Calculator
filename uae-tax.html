@@ -1768,7 +1768,7 @@ function renderFees(){
     var dateStr2=inv.date?new Date(inv.date+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
     return '<tr>'
       +'<td style="font-family:monospace;font-size:11px;font-weight:600;color:var(--blue);">'+(inv.invoiceNo||'<span style="color:var(--tx3);font-style:italic;font-weight:400;">Not generated</span>')+'</td>'
-      +'<td><div class="avcell"><div class="av" style="width:22px;height:22px;font-size:8px;background:'+bg+';color:'+fg+';">'+ini(c?c.name:'?')+'</div><span style="font-weight:500;font-size:12px;">'+(c?c.name:'Unknown')+'</span></div></td>'
+      +'<td><div class="avcell"><div class="av" style="width:22px;height:22px;font-size:8px;background:'+bg+';color:'+fg+';">'+ini(c?c.name:'?')+'</div><span style="font-weight:500;font-size:12px;">'+(String(c?.name || '').trim() || String(inv.igCname || '').trim() || 'Unknown').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')+'</span></div></td>'
       +'<td style="font-size:11px;color:var(--tx2);">'+(adv?adv.name:'—')+'</td>'
       +'<td style="font-weight:500;font-size:12px;">'+(inv.service||'—')+'</td>'
       +'<td style="font-weight:500;">'+'<span class="currency-amount"><span class="currency-tag currency-'+(inv.currency||inv.igCurrency||'AED').toLowerCase()+'">'+uiText(inv.currency||inv.igCurrency||'AED')+'</span><strong>'+Number(inv.amount||0).toLocaleString('en-AE',{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></span>'+'</td>'
